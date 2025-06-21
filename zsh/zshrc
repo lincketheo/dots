@@ -23,6 +23,11 @@ export PATH=$PATH:$HOME/Development/builds/nvim-linux64/bin
 export PATH=$PATH:$HOME/.js/npm/bin
 export PATH=$HOME/.js/n/bin:$PATH
 
+# EMSDK 
+export EMSDK_QUIET=1
+source $HOME/Development/emsdk/emsdk_env.sh
+
+
 # Go
 export GOPATH=$HOME/go 
 export GOBIN=$GOPATH/bin
