@@ -22,6 +22,9 @@ Plug 'hrsh7th/vim-vsnip'
 
 Plug 'nvim-lua/plenary.nvim'
 Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
+
+" jdtls
+Plug 'mfussenegger/nvim-jdtls'
 call plug#end()
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""" Common
@@ -37,10 +40,13 @@ nnoremap <leader>fh <cmd>Telescope help_tags<cr>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""" Autoformat
 "" Autoformat on save
-autocmd BufWritePre *.c,*.h Autoformat
+autocmd BufWritePre *.c,*.h,*.java,*.py Autoformat
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""" Tags
 set statusline+=%{gutentags#statusline()}
+
+command Exec set splitright | vnew | set filetype=sh | read !sh #
+vmap <space> "xy:@x<CR>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""" Setup Python
 let g:python3_host_prog="/usr/bin/python3"
@@ -206,8 +212,28 @@ cmp.setup.cmdline(':', {
 -------------------------------------------------------- LSP Config
 
 local lsp = require 'lspconfig'
+local cmp_caps = require('cmp_nvim_lsp').default_capabilities()
 
--- C 
+-- shared on_attach for keymaps + float‑diagnostics
+local on_attach = function(_, bufnr)
+  local opts = { noremap=true, silent=true }
+  local buf_map = vim.api.nvim_buf_set_keymap
+  buf_map(bufnr, 'n', 'gd', '<cmd>lua vim.lsp.buf.definition()<CR>', opts)
+  buf_map(bufnr, 'n', 'K',  '<cmd>lua vim.lsp.buf.hover()<CR>', opts)
+  buf_map(bufnr, 'n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<CR>', opts)
+  buf_map(bufnr, 'n', ']d', '<cmd>lua vim.diagnostic.goto_next()<CR>', opts)
+  buf_map(bufnr, 'n', '<leader>q', '<cmd>lua vim.diagnostic.setloclist()<CR>', opts)
+
+  -- auto‑popup diagnostics on CursorHold
+  vim.api.nvim_create_autocmd("CursorHold", {
+    buffer = bufnr,
+    callback = function()
+      vim.diagnostic.open_float(nil, { focus = false })
+    end
+  })
+end
+
+-- C/C++
 lsp.clangd.setup({
   cmd = {
     "clangd",
@@ -219,46 +245,45 @@ lsp.clangd.setup({
   },
   filetypes = { "c", "cpp", "objc", "objcpp", "h", "hpp" },
   root_dir = lsp.util.root_pattern("compile_commands.json", ".git"),
-  capabilities = require('cmp_nvim_lsp').default_capabilities(),
-  on_attach = function(_, bufnr)
-    local opts = { noremap=true, silent=true }
-    local map = vim.api.nvim_buf_set_keymap
-    map(bufnr, 'n', 'gd', '<cmd>lua vim.lsp.buf.definition()<CR>', opts)
-    map(bufnr, 'n', 'K',  '<cmd>lua vim.lsp.buf.hover()<CR>', opts)
-    map(bufnr, 'n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<CR>', opts)
-    map(bufnr, 'n', ']d', '<cmd>lua vim.diagnostic.goto_next()<CR>', opts)
-    map(bufnr, 'n', '<leader>q', '<cmd>lua vim.diagnostic.setloclist()<CR>', opts)
-
-    -- Auto-popup diagnostics
-    vim.api.nvim_create_autocmd("CursorHold", {
-      buffer = bufnr,
-      callback = function()
-        vim.diagnostic.open_float(nil, { focus = false })
-      end
-    })
-  end,
+  capabilities = cmp_caps,
+  on_attach = on_attach,
 })
 
--- RUST
+-- Rust
 lsp.rust_analyzer.setup {
-  settings = {
-    ['rust-analyzer'] = {},
-  },
+  settings = { ['rust-analyzer'] = {} },
+  capabilities = cmp_caps,
+  on_attach = on_attach,
 }
 
 -- Python
-lsp.pyright.setup{}
+lsp.pyright.setup{
+  capabilities = cmp_caps,
+  on_attach = on_attach,
+}
 
--- GO
-lsp.gopls.setup{}
+-- Go
+lsp.gopls.setup{
+  capabilities = cmp_caps,
+  on_attach = on_attach,
+}
 
--- Web 
--- lsp.tsserver.setup {}
-lsp.jsonls.setup {}
-lsp.cssls.setup {}
-lsp.html.setup {}
-lsp.leanls.setup{}
-lsp.zls.setup{}
+-- JavaScript / TypeScript (Node / browser projects)
+lsp.ts_ls.setup{}
+
+-- Deno (optional; picks up Deno projects via deno.json)
+lsp.denols.setup{
+  capabilities = cmp_caps,
+  on_attach = on_attach,
+  root_dir = lsp.util.root_pattern("deno.json", "deno.jsonc"),
+}
+
+-- Web / misc
+lsp.jsonls.setup{ capabilities = cmp_caps, on_attach = on_attach }
+lsp.cssls.setup{ capabilities = cmp_caps, on_attach = on_attach }
+lsp.html.setup{ capabilities = cmp_caps, on_attach = on_attach }
+lsp.leanls.setup{ capabilities = cmp_caps, on_attach = on_attach }
+lsp.zls.setup{ capabilities = cmp_caps, on_attach = on_attach }
 
 -- Go to the next error
 vim.keymap.set("n", "]g", vim.diagnostic.goto_next)

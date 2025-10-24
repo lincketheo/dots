@@ -34,6 +34,9 @@ export PATH=$PATH:$GOBIN
 export PATH=$PATH:~/.local/go/bin
 export CGO_ENABLED=1
 
+# K6 
+export PATH=$PATH:$HOME/Development/oss/k6
+
 # ZOxide
 eval "$(zoxide init zsh)"
 
@@ -49,3 +52,5 @@ export JAVA_OPTS="$JAVA_OPTS -Dcom.sun.management.jmxremote.authenticate=false"
 alias dps='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Command}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Status}}"'
 
 alias t="todo.sh"
+
+export HELM_KUBETOKEN=kubeconfig-u-6lygpawzjp9jppl:ssq6q98nktbrlnwldsn9mp2gn2rkddsc24gpwmmjgzzqg9pxhqhkss
