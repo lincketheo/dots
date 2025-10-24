@@ -66,3 +66,4 @@ $ ln -sf "$(pwd)/zsh/zshrc" ~/.zshrc
 $ ln -sf $(pwd)/dots/git/gitconfig $(cd && pwd)/.gitconfig
 $ git config --global core.excludesFile "$(pwd)/git/gitignore"
 ```
+- Install commitizen `npm install -g commitizen` for `git cz`
