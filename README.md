@@ -1,12 +1,9 @@
 # My Dot Files
 
 ## Philosophy
-I don't like the idea of "install". Just give me a bin and I can put it wherever. So, as much as I can, I avoid tying executables to file locations. See ./scripts/get_\*.sh for a list of my dependencies. I can't do it for everything, but it works for now. These scripts aren't perfect because no distributor is 100% consistent, so they're designed to be debuggable and intentionally run.
-
-Therefore, I will try as hard as I can to not move any file to an unknown location. For those cases, I'll give instructions in this readme.
+I don't like the idea of "install". Just give me a bin and I can put it wherever. So, as much as I can, I avoid tying executables to file locations. See ./scripts/get_\*.sh for a list of my dependencies. 
 
 ## Node 
-### Design:
 Everything will be installed inside ~/.js. No need to use sudo for npm 
 ```
 $ mkdir -p ~/.js/npm
@@ -22,7 +19,7 @@ $ export PATH=$HOME/.js/n/bin:$PATH
 ```
 $ ln -sf "$(pwd)/neovim/*" ~/.config/nvim
 ```
-
+Next Steps:
 - Install npm neovim package
 - Install pynvim
 - Install ripgreg (for telescope)
@@ -66,4 +63,3 @@ $ ln -sf "$(pwd)/zsh/zshrc" ~/.zshrc
 $ ln -sf $(pwd)/dots/git/gitconfig $(cd && pwd)/.gitconfig
 $ git config --global core.excludesFile "$(pwd)/git/gitignore"
 ```
-- Install commitizen `npm install -g commitizen` for `git cz`
