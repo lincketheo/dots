@@ -20,27 +20,17 @@ $ export PATH=$HOME/.js/n/bin:$PATH
 
 ## Neovim
 ```
-$ ln -sf "$(pwd)/neovim/init.vim" ~/.config/nvim/init.vim
+$ ln -sf "$(pwd)/neovim/*" ~/.config/nvim
 ```
+
+- Install npm neovim package
+- Install pynvim
+- Install ripgreg (for telescope)
+- Install fd (for telescope)
 
 ## Idea 
 ```
 $ ln -sf "$(pwd)/idea/ideavimrc" ~/.ideavimrc"
-```
-
-## Tmux
-```
-$ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-
-# See: https://github.com/tmux/tmux/pull/3023
-
-# If tmux version > 3.1
-$ chmod u+x ~/.config/tmux/plugins/tmux-kanagawa/kanagawa.tmux
-$ ln -sf "./tmux/tmux.conf" ~/.config/tmux/tmux.conf
-
-# else
-$ chmod u+x ~/.tmux/plugins/tmux-kanagawa/kanagawa.tmux
-$ ln -sf "./tmux/tmux.conf" ~/.tmux.conf
 ```
 
 ## CTags
@@ -76,4 +66,3 @@ $ ln -sf "$(pwd)/zsh/zshrc" ~/.zshrc
 $ ln -sf $(pwd)/dots/git/gitconfig $(cd && pwd)/.gitconfig
 $ git config --global core.excludesFile "$(pwd)/git/gitignore"
 ```
-
