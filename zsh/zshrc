@@ -19,13 +19,13 @@ export PATH=$PATH:$HOME/dots/scripts
 export PATH=$PATH:$HOME/.local/psql/bin
 export PATH=$PATH:$HOME/.local/nginx/sbin
 export PATH=$PATH:$HOME/Development/builds/zig-linux-x86_64-0.14.0-dev.1057+76f062690 # Zig
-export PATH=$PATH:$HOME/Development/builds/nvim-linux64/bin
+export PATH=$PATH:$HOME/Development/builds/neovim/install/bin
 export PATH=$PATH:$HOME/.js/npm/bin
 export PATH=$HOME/.js/n/bin:$PATH
 
 # EMSDK 
 export EMSDK_QUIET=1
-source $HOME/Development/emsdk/emsdk_env.sh
+# source $HOME/Development/emsdk/emsdk_env.sh
 
 
 # Go

@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+
+# Colors for output
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+##################################### Print 
+print_result() {
+    local name=$1
+    local version=$2
+
+    if [ -n "$version" ]; then
+        printf "${GREEN}Found: %s      $name - $version${NC}\n"
+    else
+        printf "${RED}Not found:   $name${NC}\n"
+    fi
+}
+
+##################################### clangd
+if command -v clangd &> /dev/null; then
+    version=$(clangd --version 2>/dev/null | head -n 1)
+    print_result "clangd" "$version"
+else
+    print_result "clangd" ""
+fi
+
+##################################### rust_analyzer
+if command -v rust-analyzer &> /dev/null; then
+    version=$(rust-analyzer --version 2>/dev/null | head -n 1)
+    print_result "rust_analyzer" "$version"
+else
+    print_result "rust_analyzer" ""
+fi
+
+##################################### pyright
+if command -v pyright &> /dev/null; then
+    version=$(pyright --version 2>/dev/null | head -n 1)
+    print_result "pyright" "$version"
+else
+    print_result "pyright" ""
+fi
+
+##################################### jsonls
+if command -v vscode-json-language-server &> /dev/null; then
+    version=$(vscode-json-language-server --version 2>/dev/null)
+    print_result "jsonls" "$version"
+else
+    print_result "jsonls" ""
+fi
+
+##################################### cssls
+if command -v vscode-css-language-server &> /dev/null; then
+    version=$(vscode-css-language-server --version 2>/dev/null)
+    print_result "cssls" "$version"
+else
+    print_result "cssls" ""
+fi
+
+##################################### html
+if command -v vscode-html-language-server &> /dev/null; then
+    version=$(vscode-html-language-server --version 2>/dev/null)
+    print_result "html" "$version"
+else
+    print_result "html" ""
+fi
+
+##################################### neocmake
+if command -v neocmakelsp &> /dev/null; then
+    version=$(neocmakelsp --version 2>/dev/null)
+    print_result "neocmake" "$version"
+else
+    print_result "neocmake" ""
+fi
+
+##################################### clang-format
+if command -v clang-format &> /dev/null; then
+    version=$(clang-format --version 2>/dev/null | head -n 1)
+    print_result "clang-format" "$version"
+else
+    print_result "clang-format" ""
+fi
+
+##################################### npm
+if command -v npm &> /dev/null; then
+    version=$(npm --version 2>/dev/null | head -n 1)
+    print_result "npm" "$version"
+else
+    print_result "npm" ""
+fi
+
+##################################### postgres
+if command -v postgres &> /dev/null; then
+    version=$(postgres --version 2>/dev/null)
+    print_result "postgres" "$version"
+elif command -v psql &> /dev/null; then
+    version=$(psql --version 2>/dev/null)
+    print_result "postgres (psql)" "$version"
+else
+    print_result "postgres" ""
+fi
+
+##################################### nvim
+if command -v nvim &> /dev/null; then
+    version=$(nvim --version 2>/dev/null | head -n 1)
+    print_result "nvim" "$version"
+else
+    print_result "nvim" ""
+fi
+
+##################################### rustc
+if command -v rustc &> /dev/null; then
+    version=$(rustc --version 2>/dev/null | head -n 1)
+    print_result "rustc" "$version"
+else
+    print_result "rustc" ""
+fi
+
+##################################### cargo
+if command -v cargo &> /dev/null; then
+    version=$(cargo --version 2>/dev/null | head -n 1)
+    print_result "cargo" "$version"
+else
+    print_result "cargo" ""
+fi
+
+##################################### docker
+if command -v docker &> /dev/null; then
+    version=$(docker --version 2>/dev/null | head -n 1)
+    print_result "docker" "$version"
+else
+    print_result "docker" ""
+fi

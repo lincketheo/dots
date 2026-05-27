@@ -50,42 +50,18 @@ vim.lsp.config('pyright', {
   on_attach = on_attach,
 })
 
--- Go
-vim.lsp.config('gopls', {
-  capabilities = cmp_caps,
-  on_attach = on_attach,
-})
-
--- JavaScript / TypeScript
-vim.lsp.config('ts_ls', {})
-
--- Deno
-vim.lsp.config('denols', {
-  capabilities = cmp_caps,
-  on_attach = on_attach,
-  root_markers = { "deno.json", "deno.jsonc" },
-})
-
 -- JSON / CSS / HTML
 vim.lsp.config('jsonls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('cssls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('html', { capabilities = cmp_caps, on_attach = on_attach })
-
--- Lean / Zig
-vim.lsp.config('leanls', { capabilities = cmp_caps, on_attach = on_attach })
-vim.lsp.config('zls', { capabilities = cmp_caps, on_attach = on_attach })
 
 -- Enable all configured servers
 vim.lsp.enable({
   'clangd',
   'rust_analyzer',
   'pyright',
-  'gopls',
-  'ts_ls',
-  'denols',
   'jsonls',
   'cssls',
   'html',
-  'leanls',
-  'zls',
+  'neocmake',
 })
