@@ -2,6 +2,7 @@ call plug#begin(stdpath('data') . '/plugged')
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'} 
 Plug 'rebelot/kanagawa.nvim'
 Plug 'nvim-tree/nvim-tree.lua'
+Plug 'nvim-tree/nvim-web-devicons'
 " Plug 'ludovicchabant/vim-gutentags'
 Plug 'neovim/nvim-lspconfig'
 Plug 'vim-airline/vim-airline'
@@ -46,3 +47,4 @@ lua require('plugins.neogen')
 lua require('plugins.persistence')
 lua require('plugins.dap')
 lua require('plugins.dap-c')
+lua require('plugins.web-devicons')
