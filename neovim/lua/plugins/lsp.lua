@@ -55,10 +55,7 @@ vim.lsp.config('jsonls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('cssls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('html', { capabilities = cmp_caps, on_attach = on_attach })
 
-<<<<<<< Updated upstream
--------------------------------------------------------- All of them
-=======
--- Regal 
+-------------------------------------------------------- Regal
 vim.lsp.config('regal', { 
   cmd = {
     "/Users/theo.lincke/Development/builds/regal/regal",
@@ -66,10 +63,12 @@ vim.lsp.config('regal', {
   }
 })
 
+-------------------------------------------------------- Vue Language Server
 vim.lsp.config('vue_ls', {
   cmd = { "/Users/theo.lincke/.nvm/versions/node/v26.7.0/bin/vue-language-server", "--stdio" }
 })
 
+-------------------------------------------------------- Yaml LS
 vim.lsp.config('yamlls', {
   settings = {
     yaml = {
@@ -91,10 +90,7 @@ vim.lsp.config('yamlls', {
   },
 })
 
-vim.lsp.config("jdtls", {
-  cmd = { "/Users/theo.lincke/Development/builds/jdtls/bin/jdtls" },
-})
-
+-------------------------------------------------------- All of them
 vim.lsp.enable({
   'neocmake',
   'pyright',
