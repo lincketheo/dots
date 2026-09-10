@@ -1,4 +1,4 @@
--- General settings
+-- General lua settings
 vim.opt.foldmethod = 'manual'
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
