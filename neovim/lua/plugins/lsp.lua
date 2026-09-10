@@ -55,18 +55,60 @@ vim.lsp.config('jsonls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('cssls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('html', { capabilities = cmp_caps, on_attach = on_attach })
 
+<<<<<<< Updated upstream
 -------------------------------------------------------- All of them
+=======
+-- Regal 
+vim.lsp.config('regal', { 
+  cmd = {
+    "/Users/theo.lincke/Development/builds/regal/regal",
+    "language-server"
+  }
+})
+
+vim.lsp.config('vue_ls', {
+  cmd = { "/Users/theo.lincke/.nvm/versions/node/v26.7.0/bin/vue-language-server", "--stdio" }
+})
+
+vim.lsp.config('yamlls', {
+  settings = {
+    yaml = {
+      schemas = {
+        kubernetes = {
+          "k8s/*.yaml",
+          "kubernetes/*.yaml",
+          "deployment.yaml",
+          "service.yaml",
+          "pod.yaml",
+        },
+      },
+      validate = true,
+      schemaStore = {
+        enable = true,
+        -- omit `url` to use the default SchemaStore catalog
+      },
+    },
+  },
+})
+
+vim.lsp.config("jdtls", {
+  cmd = { "/Users/theo.lincke/Development/builds/jdtls/bin/jdtls" },
+})
+
 vim.lsp.enable({
+  'neocmake',
+  'pyright',
+  'gopls',
+  'regal',
   'clangd',
   'rust_analyzer',
-  'pyright',
   'jsonls',
-  'cssls',
-  'html',
-  'neocmake',
   'ts_ls',
   'tailwindcss',
   'eslint',
   'html',
   'cssls',
+  'terraformls',
+  'vue_ls',
+  'yamlls',
 })

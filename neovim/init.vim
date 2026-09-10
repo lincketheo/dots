@@ -20,6 +20,7 @@ Plug 'mfussenegger/nvim-dap'
 Plug 'rcarriga/nvim-dap-ui'
 Plug 'nvim-neotest/nvim-nio'
 Plug 'folke/persistence.nvim'
+Plug 'andymass/vim-matchup'
 call plug#end()
 
 " Colorscheme

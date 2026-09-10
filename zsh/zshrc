@@ -5,7 +5,7 @@ ZSH_THEME="robbyrussell"
 plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
-source $HOME/.cargo/env
+#source $HOME/.cargo/env
 
 # Special variables
 export TMPDIR=~/tmp
@@ -22,6 +22,7 @@ export PATH=$PATH:$HOME/Development/builds/zig-linux-x86_64-0.14.0-dev.1057+76f0
 export PATH=$PATH:$HOME/Development/builds/neovim/install/bin
 export PATH=$PATH:$HOME/.js/npm/bin
 export PATH=$HOME/.js/n/bin:$PATH
+export PATH=$PATH:$HOME/.cargo/bin
 
 # EMSDK 
 export EMSDK_QUIET=1
@@ -44,3 +45,18 @@ eval "$(zoxide init zsh)"
 # Aliases 
 ## My preferred docker ps command
 alias dps='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Command}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Status}}"'
+
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /opt/homebrew/bin/terraform terraform
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# OPA Build 
+export PATH=$PATH:$HOME/Development/builds/opa
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
