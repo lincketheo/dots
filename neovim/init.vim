@@ -1,12 +1,15 @@
 call plug#begin(stdpath('data') . '/plugged')
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'} 
-Plug 'rebelot/kanagawa.nvim'
+
+" Nvim Tree
 Plug 'nvim-tree/nvim-tree.lua'
-Plug 'nvim-tree/nvim-web-devicons'
-" Plug 'ludovicchabant/vim-gutentags'
+
+" Lsp config
 Plug 'neovim/nvim-lspconfig'
-Plug 'vim-airline/vim-airline'
-Plug 'danymat/neogen'
+
+" Airline
+
+" Lsp stuff
 Plug 'hrsh7th/cmp-nvim-lsp'
 Plug 'hrsh7th/cmp-buffer'
 Plug 'hrsh7th/cmp-path'
@@ -14,21 +17,27 @@ Plug 'hrsh7th/cmp-cmdline'
 Plug 'hrsh7th/nvim-cmp'
 Plug 'hrsh7th/cmp-vsnip'
 Plug 'hrsh7th/vim-vsnip'
+
 Plug 'nvim-lua/plenary.nvim'
+
+" Telescope
 Plug 'nvim-telescope/telescope.nvim', { 'branch' : 'master' }
+
+" Java
 Plug 'mfussenegger/nvim-jdtls'
 Plug 'mfussenegger/nvim-dap'
 Plug 'rcarriga/nvim-dap-ui'
-Plug 'nvim-neotest/nvim-nio'
-Plug 'folke/persistence.nvim'
-Plug 'andymass/vim-matchup'
+Plug 'nvim-neotest/nvim-nio' " Dap depends on this
+
+" Latex 
+Plug 'lervag/vimtex'
 call plug#end()
 
-" Colorscheme
-colorscheme kanagawa-wave
+" Latex 
+" let g:vimtex_view_method="zathura"
 
-" Tags
-set statusline+=%{gutentags#statusline()}
+" Colorscheme
+colorscheme retrobox
 
 " Exec command
 command Exec set splitright | vnew | set filetype=sh | read !sh #
@@ -43,8 +52,5 @@ lua require('plugins.nvim-tree')
 lua require('plugins.telescope')
 lua require('plugins.cmp')
 lua require('plugins.lsp')
-lua require('plugins.neogen')
-lua require('plugins.persistence')
 lua require('plugins.dap')
 lua require('plugins.dap-c')
-lua require('plugins.web-devicons')

@@ -21,6 +21,36 @@ vim.api.nvim_create_autocmd("CursorHold", {
   end
 })
 
+-------------------------------------------------------- Vue
+vim.lsp.config('vue_ls', {
+  cmd = { "vue-language-server", "--stdio" },
+  capabilities = cmp_caps,
+  on_attach = on_attach,
+})
+
+-------------------------------------------------------- Vue (via vtsls hybrid mode)
+local vue_language_server_path = vim.fn.getcwd() .. '/node_modules/@vue/language-server'
+
+vim.lsp.config('vtsls', {
+  filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+  settings = {
+    vtsls = {
+      tsserver = {
+        globalPlugins = {
+          {
+            name = '@vue/typescript-plugin',
+            location = vue_language_server_path,
+            languages = { 'vue' },
+            configNamespace = 'typescript',
+          },
+        },
+      },
+    },
+  },
+  capabilities = cmp_caps,
+  on_attach = on_attach,
+})
+
 -------------------------------------------------------- C/C++
 vim.lsp.config('clangd', {
   cmd = {
@@ -63,11 +93,6 @@ vim.lsp.config('regal', {
   }
 })
 
--------------------------------------------------------- Vue Language Server
-vim.lsp.config('vue_ls', {
-  cmd = { "/Users/theo.lincke/.nvm/versions/node/v26.7.0/bin/vue-language-server", "--stdio" }
-})
-
 -------------------------------------------------------- Yaml LS
 vim.lsp.config('yamlls', {
   settings = {
@@ -99,12 +124,12 @@ vim.lsp.enable({
   'clangd',
   'rust_analyzer',
   'jsonls',
-  'ts_ls',
   'tailwindcss',
   'eslint',
   'html',
   'cssls',
   'terraformls',
   'vue_ls',
+  'vtsls',
   'yamlls',
 })
