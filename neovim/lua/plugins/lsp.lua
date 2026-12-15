@@ -9,8 +9,8 @@ local on_attach = function(client, bufnr)
   -- LSP keymaps
   buf_map(bufnr, 'n', 'gd', '<cmd>lua vim.lsp.buf.definition()<CR>', opts)
   buf_map(bufnr, 'n', 'K',  '<cmd>lua vim.lsp.buf.hover()<CR>', opts)
-  buf_map(bufnr, 'n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<CR>', opts)
-  buf_map(bufnr, 'n', ']d', '<cmd>lua vim.diagnostic.goto_next()<CR>', opts)
+  buf_map(bufnr, 'n', '[d', '<cmd>lua vim.diagnostic.jump({ count = -1 })<CR>', opts)
+  buf_map(bufnr, 'n', ']d', '<cmd>lua vim.diagnostic.jump({ count = 1 })<CR>', opts)
   buf_map(bufnr, 'n', '<leader>q', '<cmd>lua vim.diagnostic.setloclist()<CR>', opts)
 end
 
@@ -37,11 +37,19 @@ vim.lsp.config('clangd', {
   on_attach = on_attach,
 })
 
--- Rust
-vim.lsp.config('rust_analyzer', {
-  settings = { ['rust-analyzer'] = {} },
+-- Zig
+vim.lsp.config('zls', {
+  cmd = { 'zls' },
+  filetypes = { 'zig', 'zon' },
+  root_markers = { 'build.zig', 'build.zig.zon', '.git' },
   capabilities = cmp_caps,
   on_attach = on_attach,
+  settings = {
+    zls = {
+      enable_build_on_save = true,
+      semantic_tokens = 'full',
+    },
+  },
 })
 
 -- Python
@@ -50,18 +58,46 @@ vim.lsp.config('pyright', {
   on_attach = on_attach,
 })
 
+-- Rust
+
+vim.lsp.config('rust_analyzer', {
+  cmd = { 'rust-analyzer' },
+  filetypes = { 'rust' },
+  root_markers = { 'Cargo.toml', '.git' },
+  capabilities = cmp_caps,
+  on_attach = on_attach,
+  settings = {
+    ['rust-analyzer'] = {
+      -- No linkedProjects: let rust-analyzer discover Cargo.toml from root_markers.
+      -- Setting it to a non-existent rust-project.json makes it refuse to load
+      -- the workspace entirely. Only set it for non-Cargo projects.
+      checkOnSave = true,
+      cargo = {
+        features = "all",
+        -- Required for crates whose code comes from build.rs (e.g. OUT_DIR
+        -- codegen like tonic::include_proto!).
+        buildScripts = {
+          enable = true,
+        },
+      },
+    }
+  },
+})
+
 -- JSON / CSS / HTML
 vim.lsp.config('jsonls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('cssls', { capabilities = cmp_caps, on_attach = on_attach })
 vim.lsp.config('html', { capabilities = cmp_caps, on_attach = on_attach })
 
+
 -- Enable all configured servers
 vim.lsp.enable({
   'clangd',
-  'rust_analyzer',
   'pyright',
   'jsonls',
   'cssls',
   'html',
   'neocmake',
+  'zls',
+  'rust_analyzer',
 })
